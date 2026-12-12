@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WriteWise AI</title>
+<meta name="claude:search" content="WriteWise AI is an IELTS Academic writing practice studio. Write an essay with a live word counter and timer, get a demonstration-mode assessment with four criteria, error explanations and vocabulary notes, then review saved history. Looks like an editorial journal site in parchment and forest green.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F1EEE5;--ivory:#F8F6F0;--sage:#DCE3D6;--green:#344B3B;--ink:#292B27;--olive:#858C6C;--line:#D6D2C7;--terra:#B87961;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(2.4rem,7vw,4.2rem)}h2{font-size:2rem}h3{font-size:1.3rem}
+a{color:var(--green)}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--bg)}
+.logo{font:600 1.5rem "Cormorant Garamond",Georgia,serif;color:var(--green)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:8px 12px;text-decoration:none;color:var(--ink);border-bottom:2px solid transparent}
+nav a[aria-current="page"]{border-color:var(--terra);font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 24px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.btn{font:500 1rem Inter,sans-serif;padding:10px 18px;border:1px solid var(--green);background:var(--green);color:#fff;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:var(--green)}.btn.d{border-color:var(--terra);color:var(--terra);background:transparent}
+.btn:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.preview{background:var(--ivory);border:1px solid var(--line);padding:20px}
+.band{font:600 3.5rem "Cormorant Garamond",serif;color:var(--green);font-variant-numeric:tabular-nums}
+.sage{background:var(--sage)}.green{background:var(--green);color:#F1EEE5}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.studio{background:var(--ivory);min-height:70vh}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0}
+label{display:flex;flex-direction:column;font-size:.85rem;color:#4d5247;gap:4px}
+select,input[type=text],textarea{font:inherit;padding:10px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:3px;width:100%}
+textarea{min-height:320px;font-size:1.05rem;line-height:1.7;resize:vertical}
+.meta{display:flex;gap:20px;flex-wrap:wrap;font-variant-numeric:tabular-nums;color:#4d5247;font-size:.9rem}
+.msg{padding:10px 14px;border-left:4px solid var(--terra);background:#fff;margin:12px 0}
+.msg.ok{border-color:var(--green)}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--olive);padding:1px 8px;border-radius:99px;margin-right:6px}
+.crit{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border-top:1px solid var(--line);padding:10px 0}
+.bar{grid-column:1/-1;height:6px;background:var(--line)}.bar i{display:block;height:100%;background:var(--green)}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:500}
+mark{background:#ecc9b9;padding:0 2px}.fix{background:var(--sage);padding:0 2px}
+.item{background:#fff;border:1px solid var(--line);padding:14px;margin:10px 0}
+footer{background:var(--ink);color:#d6d2c7;padding:28px 24px;font-size:.9rem}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
+</style>
+</head>
+<body>
+<header><span class="logo">WriteWise AI</span>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#studio">Writing Studio</a><a href="#progress">My Progress</a><a href="#history">Writing History</a><a href="#about">About</a></nav></header>
+<main id="main">
+
+<section id="v-home">
+<div class="wrap hero"><div>
+<h1>Write better. Think clearer. Achieve higher.</h1>
+<p>An intelligent writing companion that helps you understand your mistakes, strengthen your arguments, and develop academic writing skills.</p>
+<p><a class="btn" href="#studio">Start Writing</a> <a class="btn o" href="#features">Explore Features</a></p></div>
+<div class="preview" aria-label="Sample assessment preview"><small>Sample preview (not a real essay)</small>
+<div class="band">6.5</div><div>Task Response 6.5 · Coherence 6.0 · Lexis 6.5 · Grammar 6.5</div>
+<p><mark>peoples</mark> → <span class="fix">people</span><br><small>“People” is already plural. Do not add -s.</small></p></div></div>
+<div class="sage"><div class="wrap"><h2>Why corrections alone fail</h2><p style="max-width:62ch">A rewritten essay shows the answer but hides the reason. Students repeat the same mistakes because nobody explained the rule behind them. WriteWise explains <em>why</em>, <em>how</em> to improve, and <em>what</em> to practise next.</p></div></div>
+<div class="wrap" id="features"><h2>What you get</h2><div class="cols">
+<div><h3>Four-criterion report</h3><p>Task 1 and Task 2 use their own official criteria.</p></div>
+<div><h3>Error explanations</h3><p>Original, correction, category and the principle behind it.</p></div>
+<div><h3>Vocabulary notes</h3><p>Precision and collocation, not obscure synonyms.</p></div>
+<div><h3>Progress tracking</h3><p>Your own saved results, stored in this browser.</p></div></div></div>
+<div class="green"><div class="wrap"><h2>How it works</h2><p>1. Choose a task. 2. Paste the question and write. 3. Analyse. 4. Study the feedback and revise.</p><a class="btn" style="background:#F1EEE5;color:#344B3B" href="#studio">Begin practice</a></div></div>
+</section>
+
+<section id="v-studio" class="studio" hidden><div class="wrap">
+<h2>Writing Studio</h2>
+<div class="msg" id="mode"><b>Demonstration mode.</b> No AI model is connected. The report below is produced by simple rule-based checks, not genuine AI analysis, and is not an IELTS score.</div>
+<div class="row"><label>Task<select id="task"><option value="2">Academic Writing Task 2</option><option value="1">Academic Writing Task 1</option></select></label>
+<label style="flex:1;min-width:220px">Timer <span class="meta"><b id="clock">40:00</b></span></label>
+<button class="btn o" id="tStart">Start</button><button class="btn o" id="tPause">Pause</button><button class="btn o" id="tReset">Reset</button></div>
+<label for="question">Task question (and, for Task 1, describe the chart data)</label>
+<textarea id="question" style="min-height:80px" placeholder="Paste the original IELTS question here."></textarea>
+<label for="essay" style="margin-top:12px">Your essay</label>
+<textarea id="essay" placeholder="Write or paste your essay here."></textarea>
+<div class="meta" role="status"><span>Words: <b id="wc">0</b></span><span>Characters: <b id="cc">0</b></span><span id="range"></span></div>
+<div id="err" class="msg" role="alert" hidden></div>
+<div class="row"><button class="btn" id="analyse">Analyze Essay</button><button class="btn o" id="save">Save Draft</button><button class="btn d" id="clear">Clear Workspace</button></div>
+<div id="result" hidden></div></div></section>
+
+<section id="v-progress" hidden><div class="wrap"><h2>My Progress</h2><div id="prog"></div></div></section>
+<section id="v-history" hidden><div class="wrap"><h2>Writing History</h2><label>Search<input type="text" id="q" placeholder="Search saved essays"></label><div id="hist"></div></div></section>
+<section id="v-about" hidden><div class="wrap" style="max-width:720px"><h2>About</h2>
+<p><i>Improve the writer, not just the writing.</i></p>
+<p><b>Mode:</b> demonstration. Analysis uses rule-based checks in your browser. A live AI model must be connected through a server to give genuine assessments.</p>
+<p><b>Data:</b> your essays are stored only in this browser (localStorage) and never sent anywhere by this page. This is not encrypted storage. Clearing browser data deletes them.</p>
+<p>AI-generated assessment for educational practice. This is not an official IELTS score and does not replace evaluation by a qualified examiner.</p></div></section>
+</main>
+<footer>WriteWise AI · Educational practice tool · Not affiliated with IELTS.</footer>
+
+<script>
+var $=function(i){return document.getElementById(i)},KEY="writewise_entries";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+// navigation
+var views=["home","studio","progress","history","about"];
+function route(){var h=(location.hash||"#home").slice(1);if(views.indexOf(h)<0)h="home";
+ views.forEach(function(v){$("v-"+v).hidden=v!==h});
+ document.querySelectorAll("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(h==="history")renderHist();if(h==="progress")renderProg();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+// word count
+function words(t){var m=t.trim().match(/\S+/g);return m?m.length:0}
+function counts(){var t=$("essay").value,n=words(t),min=$("task").value==="1"?150:250;
+ $("wc").textContent=n;$("cc").textContent=t.length;
+ $("range").textContent="Recommended minimum: "+min+" words · "+(n===0?"nothing written yet":n<min?"below the recommended length":n<=min*1.4?"within a typical range":"longer than usual")+". Length alone does not decide a band."}
+$("essay").addEventListener("input",counts);$("task").addEventListener("change",function(){counts();resetT()});
+// timer
+var secs=2400,tm=null;
+function showT(){$("clock").textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0")}
+function resetT(){clearInterval(tm);tm=null;secs=$("task").value==="1"?1200:2400;showT()}
+$("tStart").onclick=function(){if(tm)return;tm=setInterval(function(){if(secs>0){secs--;showT()}else{clearInterval(tm);tm=null}},1000)};
+$("tPause").onclick=function(){clearInterval(tm);tm=null};$("tReset").onclick=resetT;
+// analysis (demo, rule-based)
+var RULES=[
+[/\bpeoples\b/i,"people","Word forms","“People” is already plural, so it takes no -s.","Many people live here."],
+[/\binformations\b/i,"information","Word forms","“Information” is uncountable.","This information is useful."],
+[/\bin the other hand\b/i,"on the other hand","Prepositions","The fixed phrase uses “on the other hand”.","On the other hand, costs are high."],
+[/\bI am agree\b/i,"I agree","Sentence structure","“Agree” is a verb; do not add “am”.","I agree with this view."],
+[/\bmore better\b/i,"better","Word forms","“Better” is already comparative.","Public transport is better."],
+[/\bdespite of\b/i,"despite / in spite of","Prepositions","Use “despite” or “in spite of”, not both.","Despite the rain, we went."],
+[/\bdiscuss about\b/i,"discuss","Prepositions","“Discuss” takes a direct object.","We discuss the problem."]];
+var VOC=[[/\ba lot of\b/i,"many / a great deal of","Informal in academic writing; prefer a more formal quantifier.","A great deal of research supports this."],
+[/\bgood\b/i,"beneficial / effective (choose by context)","“Good” is vague; name the quality you mean.","This policy is beneficial for students."],
+[/\bthings\b/i,"factors / aspects (choose by context)","“Things” is imprecise in academic writing.","Several factors influence this."]];
+var LINK=/\b(however|therefore|moreover|furthermore|in addition|for example|for instance|consequently|on the other hand|in conclusion|although|whereas|as a result|firstly|secondly)\b/gi;
+function sentenceOf(t,m){var s=t.split(/(?<=[.!?])\s+/);for(var i=0;i<s.length;i++)if(m.test(s[i]))return s[i];return null}
+function rnd(x){return Math.round(x*2)/2}
+function clampB(x){return Math.max(4,Math.min(7,rnd(x)))}
+function analyse(t,task,q){
+ var n=words(t),min=task==="1"?150:250,paras=t.split(/\n\s*\n/).filter(function(p){return p.trim()}).length,
+ links=(t.match(LINK)||[]).length,w=t.toLowerCase().match(/[a-z']+/g)||[],uniq={};w.forEach(function(x){uniq[x]=1});
+ var ttr=Object.keys(uniq).length/Math.max(1,w.length),errs=[],voc=[];
+ RULES.forEach(function(r){var s=sentenceOf(t,r[0]);if(s)errs.push({s:s,m:r[0].exec(s)[0],fix:r[1],cat:r[2],why:r[3],ex:r[4]})});
+ VOC.forEach(function(r){var s=sentenceOf(t,r[0]);if(s)voc.push({o:r[0].exec(s)[0],alt:r[1],why:r[2],ex:r[3]})});
+ var rep={};w.forEach(function(x){if(x.length>5)rep[x]=(rep[x]||0)+1});
+ Object.keys(rep).filter(function(k){return rep[k]>=5}).slice(0,3).forEach(function(k){voc.push({o:k+" (used "+rep[k]+" times)",alt:"vary with a synonym or pronoun where natural",why:"Repetition can reduce lexical range.",ex:"—"})});
+ var tr=5+Math.min(1,n/min)+(paras>=4?.5:0)+(q.trim()?.5:0),cc=4.5+Math.min(1.5,links*.3)+(paras>=4?.7:0),
+ lr=5+Math.min(1.2,ttr*1.5)-voc.length*.15,gr=6.5-errs.length*.5-(n<80?1:0);
+ var c=[clampB(tr),clampB(cc),clampB(lr),clampB(gr)],avg=c.reduce(function(a,b){return a+b},0)/4,ov=Math.round(avg*2)/2;
+ var names=task==="1"?["Task Achievement","Coherence and Cohesion","Lexical Resource","Grammatical Range and Accuracy"]:["Task Response","Coherence and Cohesion","Lexical Resource","Grammatical Range and Accuracy"];
+ var why=[
+  "Length "+n+" words (recommended "+min+"+), "+paras+" paragraph(s), "+(q.trim()?"question provided":"no question provided")+". "+(task==="1"?"Chart data cannot be checked automatically, so accuracy of data is not assessed here.":"Relevance and depth of argument cannot be judged by rules; read your own essay against the question."),
+  links+" linking device(s) detected in "+paras+" paragraph(s). "+(paras<4?"Consider a clear introduction, two body paragraphs and a conclusion.":"Paragraph structure looks reasonable."),
+  "Vocabulary variety ratio "+ttr.toFixed(2)+"; "+voc.length+" lexical note(s).",
+  errs.length+" known error pattern(s) found. Only a limited set of patterns is checked, so other errors may exist."];
+ return{task:task,n:n,ov:ov,c:c,names:names,why:why,errs:errs,voc:voc,paras:paras,links:links};
+}
+function renderResult(r,el){
+ var h='<hr><h2>Assessment report <small style="font-size:.9rem;font-family:Inter">(demo estimate)</small></h2><div class="band" aria-label="Estimated overall band '+r.ov+'">'+r.ov.toFixed(1)+'</div><p>Estimated overall band, the mean of four criteria rounded to the nearest half band.</p>';
+ r.names.forEach(function(nm,i){h+='<div class="crit"><b>'+nm+'</b><b>'+r.c[i].toFixed(1)+' / 9</b><div class="bar" aria-hidden="true"><i style="width:'+(r.c[i]/9*100)+'%"></i></div></div><details><summary>Why this estimate</summary><p>'+esc(r.why[i])+'</p></details>'});
+ h+='<h3 style="margin-top:24px">Grammar</h3>';
+ if(!r.errs.length)h+='<p>No known error patterns were found. This does not mean the essay has no errors.</p>';
+ r.errs.forEach(function(e,i){var fixed=e.s.replace(new RegExp(e.m.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"),e.fix);
+  h+='<div class="item"><span class="tag">'+e.cat+'</span><p>'+esc(e.s).replace(esc(e.m),"<mark>"+esc(e.m)+"</mark>")+'</p><p>→ '+esc(fixed)+'</p><details><summary>Explanation</summary><p>'+e.why+'</p><p><i>Example: '+e.ex+'</i></p></details><button class="btn o cp" data-t="'+esc(fixed).replace(/"/g,"&quot;")+'">Copy corrected sentence</button></div>'});
+ h+='<h3>Vocabulary</h3>';
+ if(!r.voc.length)h+='<p>No vocabulary notes triggered.</p>';
+ r.voc.forEach(function(v){h+='<div class="item"><b>'+esc(v.o)+'</b> → '+esc(v.alt)+'<p>'+esc(v.why)+'</p><small>Example: '+esc(v.ex)+'</small></div>'});
+ h+='<p class="msg">AI-generated assessment for educational practice. This is not an official IELTS score and does not replace evaluation by a qualified examiner. This report is a demonstration based on simple rules.</p>';
+ el.innerHTML=h;el.hidden=false;
+ el.querySelectorAll(".cp").forEach(function(b){b.onclick=function(){var t=b.getAttribute("data-t");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Copy not available"})}})}
+function showErr(t){var e=$("err");e.textContent=t;e.hidden=!t;if(t)e.focus()}
+$("analyse").onclick=function(){
+ var t=$("essay").value,task=$("task").value,q=$("question").value;showErr("");
+ if(!t.trim())return showErr("Write or paste an essay before analysing.");
+ if(words(t)<50)showErr("Your essay is very short ("+words(t)+" words). Results will be limited.");
+ else if(!q.trim())showErr("No task question was provided. Task relevance cannot be checked.");
+ var b=$("analyse");b.disabled=true;b.textContent="Analysing…";
+ setTimeout(function(){var r=analyse(t,task,q);renderResult(r,$("result"));
+  var a=load();a.unshift({id:Date.now(),date:new Date().toISOString(),task:task,q:q,text:t,r:r,sample:false});
+  if(!store(a))showErr("Result shown, but it could not be saved in this browser.");
+  b.disabled=false;b.textContent="Analyze Essay";$("result").scrollIntoView()},600)};
+$("save").onclick=function(){var t=$("essay").value;if(!t.trim())return showErr("Nothing to save.");
+ var a=load();a.unshift({id:Date.now(),date:new Date().toISOString(),task:$("task").value,q:$("question").value,text:t,r:null});
+ showErr(store(a)?"":"Could not save in this browser.");if(!$("err").hidden)return;showErr("");var e=$("err");e.hidden=false;e.className="msg ok";e.textContent="Draft saved to Writing History.";setTimeout(function(){e.hidden=true;e.className="msg"},2500)};
+$("clear").onclick=function(){if($("essay").value&&!confirm("Clear the question and essay? This cannot be undone."))return;$("essay").value="";$("question").value="";$("result").hidden=true;showErr("");counts()};
+// history & progress
+function renderHist(){var a=load(),f=$("q").value.toLowerCase(),el=$("hist");
+ a=a.filter(function(x){return !f||(x.text+x.q).toLowerCase().indexOf(f)>-1});
+ if(!a.length){el.innerHTML='<p>No saved writing yet. Analyse or save a draft in the <a href="#studio">Writing Studio</a>.</p>';return}
+ el.innerHTML=a.map(function(x){return '<div class="item"><b>Task '+x.task+'</b> · '+new Date(x.date).toLocaleString()+' · '+words(x.text)+' words · '+(x.r?'Estimated band '+x.r.ov.toFixed(1)+' (demo)':'Draft')+'<details><summary>Open</summary><p><i>'+esc(x.q||"No question saved")+'</i></p><p style="white-space:pre-wrap">'+esc(x.text)+'</p><div class="rr" data-id="'+x.id+'"></div></details><button class="btn d del" data-id="'+x.id+'">Delete</button></div>'}).join("");
+ el.querySelectorAll(".del").forEach(function(b){b.onclick=function(){if(!confirm("Delete this entry permanently?"))return;store(load().filter(function(x){return String(x.id)!==b.dataset.id}));renderHist()}});
+ el.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",function(){var box=d.querySelector(".rr");if(d.open&&!box.innerHTML){var x=load().filter(function(y){return String(y.id)===box.dataset.id})[0];if(x&&x.r)renderResult(x.r,box)}})})}
+$("q").addEventListener("input",renderHist);
+function renderProg(){var a=load().filter(function(x){return x.r}).reverse(),el=$("prog");
+ if(!a.length){el.innerHTML='<p>No analysed essays yet. Your progress appears here after your first analysis. Nothing on this page is sample data.</p>';return}
+ var cats={};a.forEach(function(x){x.r.errs.forEach(function(e){cats[e.cat]=(cats[e.cat]||0)+1})});
+ var pts=a.map(function(x,i){return[i,x.r.ov]}),W=520,H=140,mx=Math.max(1,a.length-1);
+ var line=pts.map(function(p){return(30+p[0]/mx*(W-60))+","+(H-20-(p[1]-4)/5*(H-40))}).join(" ");
+ el.innerHTML='<p>'+a.length+' essay(s) analysed (demo estimates).</p><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Estimated band over time" style="max-width:100%;background:#F8F6F0;border:1px solid #D6D2C7"><polyline fill="none" stroke="#344B3B" stroke-width="2" points="'+line+'"/></svg><h3>Repeated error categories</h3>'+(Object.keys(cats).length?'<ul>'+Object.keys(cats).map(function(k){return'<li>'+k+': '+cats[k]+'</li>'}).join("")+'</ul>':'<p>No known error patterns recorded.</p>')}
+resetT();counts();route();
+</script>
+</body>
+</html>
